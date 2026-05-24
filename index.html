@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Koperasi Mandara Sedana Kuta – Koperasi simpan pinjam terpercaya di Bali sejak 2017. Bersama wujudkan impian Anda." />
+  <meta name="keywords" content="koperasi bali, simpan pinjam kuta, koperasi mandara sedana, pinjaman bali, koperasi badung" />
+  <meta name="author" content="Koperasi Mandara Sedana Kuta" />
+  <meta property="og:title" content="Koperasi Mandara Sedana Kuta – Bersama Wujudkan Impian" />
+  <meta property="og:description" content="Koperasi simpan pinjam terpercaya di Kuta Bali sejak 2017." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <meta name="theme-color" content="#0a193c" />
+  <title>Koperasi Mandara Sedana Kuta – Bersama Wujudkan Impian</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/LOGO WEB.png" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet" />
+  <!-- Hero Override Styles -->
+  <style>
+    /* Eyebrow Pill */
+    .hero-eyebrow { display: flex; justify-content: center; margin-bottom: 1.5rem; }
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.88);
+      backdrop-filter: blur(8px);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+    }
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f5c842;
+      flex-shrink: 0;
+      box-shadow: 0 0 6px #f5c842;
+    }
+    /* Naikkan posisi konten hero sedikit */
+    .hero-content {
+      transform: translateY(-60px) !important;
+    }
+
+    /* Hero tagline italic & clean */
+    .hero-tagline {
+      font-style: italic !important;
+      font-size: 1.25rem !important;
+      color: rgba(255,255,255,0.78) !important;
+      font-family: 'Cormorant Garamond', serif !important;
+      font-weight: 400 !important;
+      letter-spacing: 0.02em !important;
+      text-transform: none !important;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════ CURSOR CUSTOM ════════════════════ -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ════════════════════ LOADING SCREEN ════════════════════ -->
+<div id="loadingScreen">
+  <div class="loading-inner">
+    <div class="loading-logo">
+      <img src="assets/LOGO WEB.png" alt="Logo MADATA" onerror="this.style.display='none';this.parentElement.innerHTML='🏦'" />
+      <div class="loading-logo-ring"></div>
+    </div>
+    <div class="loading-title">KOPERASI MANDARA SEDANA KUTA</div>
+    <div class="loading-sub">Bersama Wujudkan Impian</div>
+    <div class="loading-bar-wrap">
+      <div class="loading-bar" id="loadBar"></div>
+    </div>
+    <div class="loading-pct" id="loadPct">Memuat... 0%</div>
+    <div class="loading-dots"><span></span><span></span><span></span></div>
+  </div>
+  <div class="loading-ornament loading-ornament-left"></div>
+  <div class="loading-ornament loading-ornament-right"></div>
+</div>
+
+<!-- ════════════════════ AUDIO PLAYER ════════════════════ -->
+<div id="audioPlayerWrap" style="
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 9999;
+  font-family: 'DM Sans', sans-serif;
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+">
+  <!-- Panel dropdown (ke samping kanan) -->
+  <div id="audioDropdown" style="
+    overflow: hidden;
+    max-width: 0;
+    opacity: 0;
+    transition: max-width 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease;
+    white-space: nowrap;
+  ">
+    <div style="
+      background: rgba(8,18,45,0.97);
+      border: 1px solid rgba(245,200,66,0.22);
+      border-radius: 16px 0 0 16px;
+      padding: 14px 16px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: -6px 4px 28px rgba(0,0,0,0.4);
+      width: 210px;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 12px;
+    ">
+      <!-- Track info -->
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="
+          width:34px;height:34px;border-radius:8px;
+          background:rgba(245,200,66,0.1);
+          border:1px solid rgba(245,200,66,0.18);
+          display:flex;align-items:center;justify-content:center;
+          flex-shrink:0;font-size:14px;
+        ">🎵</div>
+        <div>
+          <div id="trackName" style="font-size:11px;font-weight:600;color:#fff;line-height:1.3;">Musik Koperasi</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.3);margin-top:1px;">MADATA Official</div>
+        </div>
+      </div>
+
+      <!-- Equalizer -->
+      <div id="audioEq" style="display:flex;align-items:flex-end;gap:3px;height:20px;">
+        <span style="display:inline-block;width:3px;background:#f5c842;border-radius:2px;height:35%;opacity:0.7;"></span>
+        <span style="display:inline-block;width:3px;background:#f5c842;border-radius:2px;height:75%;opacity:0.7;"></span>
+        <span style="display:inline-block;width:3px;background:#f5c842;border-radius:2px;height:55%;opacity:0.7;"></span>
+        <span style="display:inline-block;width:3px;background:#f5c842;border-radius:2px;height:90%;opacity:0.7;"></span>
+        <span style="display:inline-block;width:3px;background:#f5c842;border-radius:2px;height:45%;opacity:0.7;"></span>
+        <span style="display:inline-block;width:3px;background:#f5c842;border-radius:2px;height:80%;opacity:0.7;"></span>
+        <span style="display:inline-block;width:3px;background:#f5c842;border-radius:2px;height:60%;opacity:0.7;"></span>
+      </div>
+
+      <!-- Play/pause -->
+      <div style="display:flex;justify-content:center;">
+        <button id="playPauseBtn" onclick="toggleAudio()" aria-label="Play atau Pause" style="
+          width:40px;height:40px;border-radius:50%;
+          background:#f5c842;border:none;cursor:pointer;
+          display:flex;align-items:center;justify-content:center;
+          color:#0a193c;
+          box-shadow:0 4px 14px rgba(245,200,66,0.3);
+          transition:transform 0.15s;
+        " onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+          <svg id="iconPlay" width="11" height="13" viewBox="0 0 14 16" fill="currentColor"><path d="M0 0l14 8L0 16V0z"/></svg>
+          <svg id="iconPause" width="11" height="13" viewBox="0 0 14 16" fill="currentColor" style="display:none"><rect x="0" y="0" width="4" height="16"/><rect x="10" y="0" width="4" height="16"/></svg>
+        </button>
+      </div>
+
+      <!-- Volume -->
+      <div style="display:flex;align-items:center;gap:7px;">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="rgba(255,255,255,0.3)"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+        <input type="range" id="volSlider" min="0" max="1" step="0.05" value="0.4"
+          oninput="setVolume(this.value)" aria-label="Volume"
+          style="flex:1;accent-color:#f5c842;cursor:pointer;" />
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="rgba(255,255,255,0.3)"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71z"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trigger pill (selalu terlihat, di kanan panel) -->
+  <button onclick="toggleAudioDropdown()" aria-label="Toggle audio player" style="
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: rgba(10,25,60,0.92);
+    border: 1px solid rgba(245,200,66,0.3);
+    border-radius: 14px;
+    padding: 12px 10px;
+    cursor: pointer;
+    color: white;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    transition: border-color 0.2s;
+    flex-shrink: 0;
+    width: 44px;
+  " onmouseover="this.style.borderColor='rgba(245,200,66,0.7)'" onmouseout="this.style.borderColor='rgba(245,200,66,0.3)'">
+    <!-- Ikon play/pause -->
+    <div id="apTabIcon" style="
+      width:26px;height:26px;border-radius:50%;
+      background:#f5c842;
+      display:flex;align-items:center;justify-content:center;
+      color:#0a193c;flex-shrink:0;
+    ">
+      <svg id="tabIconPlay" width="8" height="9" viewBox="0 0 14 16" fill="currentColor"><path d="M0 0l14 8L0 16V0z"/></svg>
+      <svg id="tabIconPause" width="8" height="9" viewBox="0 0 14 16" fill="currentColor" style="display:none"><rect x="0" y="0" width="4" height="16"/><rect x="10" y="0" width="4" height="16"/></svg>
+    </div>
+    <!-- Note icon -->
+    <span style="font-size:13px;line-height:1;">🎵</span>
+    <!-- Chevron -->
+    <span id="apChevron" style="
+      font-size:9px;color:rgba(255,255,255,0.4);
+      transition:transform 0.3s ease;
+      display:inline-block;
+      line-height:1;
+    ">▶</span>
+  </button>
+</div>
+
+<audio id="bgAudio" loop preload="metadata">
+  <source src="assets/MADATA NEW SONG.wav" type="audio/wav" />
+  <source src="assets/background.mp3" type="audio/mpeg" />
+</audio>
+
+<script>
+  var apOpen = false;
+  function toggleAudioDropdown() {
+    var panel = document.getElementById('audioDropdown');
+    var chevron = document.getElementById('apChevron');
+    apOpen = !apOpen;
+    if (apOpen) {
+      panel.style.maxWidth = '260px';
+      panel.style.opacity = '1';
+      chevron.style.transform = 'rotate(180deg)';
+    } else {
+      panel.style.maxWidth = '0';
+      panel.style.opacity = '0';
+      chevron.style.transform = 'rotate(0deg)';
+    }
+  }
+  function collapseAudio() { if (apOpen) toggleAudioDropdown(); }
+  function syncTabIcon() {
+    var audio = document.getElementById('bgAudio');
+    var tabPlay = document.getElementById('tabIconPlay');
+    var tabPause = document.getElementById('tabIconPause');
+    if (!audio || !tabPlay || !tabPause) return;
+    if (audio.paused) {
+      tabPlay.style.display = 'block'; tabPause.style.display = 'none';
+    } else {
+      tabPlay.style.display = 'none'; tabPause.style.display = 'block';
+    }
+  }
+  setInterval(syncTabIcon, 500);
+</script>
+
+<!-- ════════════════════ NAVBAR ════════════════════ -->
+<header id="navbar">
+  <div class="nav-inner" style="
+    max-width: 100% !important;
+    padding: 0 40px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  ">
+    <div class="nav-logo" onclick="showSection('hero')" role="button" aria-label="Ke halaman beranda">
+      <img src="assets/LOGO WEB.png" alt="Logo Koperasi Mandara Sedana Kuta" class="logo-img" onerror="this.style.display='none'" />
+      <div class="logo-text-wrap">
+        <span class="logo-text">MADATA</span>
+        <span class="logo-subtext">Mandara Sedana Kuta</span>
+      </div>
+    </div>
+
+    <nav class="nav-links" role="navigation" aria-label="Menu utama">
+      <a href="#" class="nav-link active" onclick="showSection('hero')" data-section="hero">BERANDA</a>
+      <a href="#" class="nav-link" onclick="showSection('tentang')" data-section="tentang">TENTANG KAMI</a>
+      <a href="#" class="nav-link" onclick="showSection('layanan')" data-section="layanan">LAYANAN</a>
+      <a href="#" class="nav-link" onclick="showSection('daftar')" data-section="daftar">DAFTAR ANGGOTA</a>
+      <a href="#" class="nav-link" onclick="showSection('kontak')" data-section="kontak">KONTAK</a>
+    </nav>
+
+    <div class="nav-right">
+      <button class="search-btn" onclick="toggleSearch()" aria-label="Buka pencarian">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <a href="#" onclick="showSection('daftar')" class="nav-cta-btn">Daftar Sekarang</a>
+      <button class="hamburger" onclick="toggleMobile()" aria-label="Buka menu mobile" aria-expanded="false" id="hamburgerBtn">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <a href="#" onclick="showSection('hero');toggleMobile()">Beranda</a>
+      <a href="#" onclick="showSection('tentang');toggleMobile()">Tentang Kami</a>
+      <a href="#" onclick="showSection('layanan');toggleMobile()">Layanan</a>
+      <a href="#" onclick="showSection('daftar');toggleMobile()">Daftar Anggota</a>
+      <a href="#" onclick="showSection('kontak');toggleMobile()">Kontak</a>
+      <a href="https://wa.me/6281394306999" target="_blank" class="mobile-wa-btn">💬 WhatsApp Kami</a>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-bar" id="searchBar" role="search">
+    <div class="search-bar-inner">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Cari informasi: pinjaman, simpanan, pendaftaran..." id="searchInput" aria-label="Cari informasi" onkeyup="handleSearch(event)" />
+      <button onclick="toggleSearch()" aria-label="Tutup pencarian">✕</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</header>
+
+<!-- ════════════════════ HERO SECTION ════════════════════ -->
+<section id="hero" class="section active">
+  <div class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-particles" id="heroParticles"></div>
+    <div class="hero-content">
+
+      <!-- Eyebrow Pill -->
+      <p data-aos="fade-down" style="display:flex;justify-content:center;align-items:center;margin-bottom:1.8rem;">
+        <span style="
+          display:inline-flex;
+          align-items:center;
+          gap:9px;
+          background:rgba(255,255,255,0.10);
+          border:1px solid rgba(255,255,255,0.22);
+          border-radius:999px;
+          padding:9px 24px;
+          font-size:0.82rem;
+          letter-spacing:0.09em;
+          color:rgba(255,255,255,0.88);
+          backdrop-filter:blur(8px);
+          font-family:'DM Sans',sans-serif;
+          font-weight:400;
+          line-height:1;
+        ">
+          <span style="
+            width:8px;height:8px;
+            border-radius:50%;
+            background:#f5c842;
+            flex-shrink:0;
+            box-shadow:0 0 7px #f5c842;
+            display:inline-block;
+          "></span>
+          Koperasi Simpan Pinjam · Bali
+        </span>
+      </p>
+
+      <!-- Judul -->
+      <h1 data-aos="fade-up" data-aos-delay="100" style="
+        text-align:center;
+        font-family:'Playfair Display',serif;
+        line-height:1.05;
+        margin:0 0 1rem 0;
+        padding:0;
+      ">
+        <span style="
+          display:block;
+          font-size:clamp(1rem,2.5vw,1.4rem);
+          font-weight:600;
+          letter-spacing:0.35em;
+          color:rgba(255,255,255,0.85);
+          font-family:'DM Sans',sans-serif;
+          margin-bottom:0.2rem;
+        ">KOPERASI</span>
+        <span style="
+          display:block;
+          font-size:clamp(3.5rem,10vw,7.5rem);
+          font-weight:900;
+          color:#ffffff;
+          letter-spacing:-0.01em;
+          line-height:1;
+        ">MANDARA</span>
+        <span style="
+          display:block;
+          font-size:clamp(3rem,9vw,7rem);
+          font-weight:900;
+          color:#f5c842;
+          letter-spacing:0.02em;
+          line-height:1.05;
+        ">SEDANA KUTA</span>
+      </h1>
+
+      <!-- Tagline -->
+      <p data-aos="fade-up" data-aos-delay="200" style="
+        text-align:center;
+        font-family:'Cormorant Garamond',serif;
+        font-style:italic;
+        font-size:clamp(1rem,2vw,1.3rem);
+        font-weight:400;
+        color:rgba(255,255,255,0.78);
+        letter-spacing:0.03em;
+        margin:0.5rem 0 2.2rem 0;
+        text-transform:none;
+      ">"Bersama Wujudkan Impian"</p>
+
+      <!-- Tombol -->
+      <div data-aos="fade-up" data-aos-delay="300" style="
+        display:flex;
+        gap:1rem;
+        justify-content:center;
+        flex-wrap:wrap;
+      ">
+        <button onclick="openVideoModal()" style="
+          display:inline-flex;
+          align-items:center;
+          gap:10px;
+          background:#f5c842;
+          color:#0a193c;
+          border:none;
+          border-radius:50px;
+          padding:14px 32px;
+          font-size:0.95rem;
+          font-weight:700;
+          font-family:'DM Sans',sans-serif;
+          letter-spacing:0.02em;
+          cursor:pointer;
+          box-shadow:0 4px 20px rgba(245,200,66,0.35);
+          transition:all 0.2s;
+        " onmouseover="this.style.background='#ffd84d';this.style.transform='translateY(-2px)'"
+           onmouseout="this.style.background='#f5c842';this.style.transform='translateY(0)'">
+          <span style="font-size:0.8rem;">▶</span> Tonton Profil Kami
+        </button>
+        <button onclick="showSection('daftar')" style="
+          display:inline-flex;
+          align-items:center;
+          gap:8px;
+          background:transparent;
+          color:#ffffff;
+          border:1.5px solid rgba(255,255,255,0.55);
+          border-radius:50px;
+          padding:14px 32px;
+          font-size:0.95rem;
+          font-weight:500;
+          font-family:'DM Sans',sans-serif;
+          letter-spacing:0.02em;
+          cursor:pointer;
+          transition:all 0.2s;
+        " onmouseover="this.style.borderColor='#fff';this.style.background='rgba(255,255,255,0.08)'"
+           onmouseout="this.style.borderColor='rgba(255,255,255,0.55)';this.style.background='transparent'">
+          Daftar Sekarang →
+        </button>
+      </div>
+
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+
+  <!-- Ticker / Marquee -->
+  <div class="hero-ticker">
+    <div class="ticker-inner">
+      <span>✦ Bunga Pinjaman Kompetitif</span>
+      <span>✦ Simpanan Aman & Menguntungkan</span>
+      <span>✦ Proses Cepat & Mudah</span>
+      <span>✦ Anggota Lebih dari 9 Tahun Terpercaya</span>
+      <span>✦ Berbasis di Kuta, Bali</span>
+      <span>✦ Bunga Pinjaman Kompetitif</span>
+      <span>✦ Simpanan Aman & Menguntungkan</span>
+      <span>✦ Proses Cepat & Mudah</span>
+      <span>✦ Anggota Lebih dari 9 Tahun Terpercaya</span>
+      <span>✦ Berbasis di Kuta, Bali</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ TENTANG KAMI ════════════════════ -->
+<section id="tentang" class="section">
+  <div class="page-header">
+    <span class="page-tag">Profil Kami</span>
+    <h2>Tentang Kami</h2>
+    <div class="header-line"></div>
+    <p class="page-subtitle">Mengenal lebih dekat Koperasi Mandara Sedana Kuta, mitra keuangan terpercaya Anda di Bali.</p>
+  </div>
+
+  <div class="tentang-wrapper">
+
+    <!-- Milestone Stats -->
+    <div class="milestones-row fade-in">
+      <div class="milestone-card">
+        <div class="milestone-icon">📅</div>
+        <span class="milestone-num">2017</span>
+        <span class="milestone-label">Tahun Berdiri</span>
+      </div>
+      <div class="milestone-card">
+        <div class="milestone-icon">👥</div>
+        <span class="milestone-num">2000</span>
+        <span class="milestone-suffix">++</span>
+        <span class="milestone-label">Anggota Aktif</span>
+      </div>
+      <div class="milestone-card">
+        <div class="milestone-icon">💰</div>
+        <span class="milestone-prefix">Rp </span><span class="milestone-num" data-count="90">0</span><span class="milestone-suffix">M+</span>
+        <span class="milestone-label">Total Aset</span>
+      </div>
+      <div class="milestone-card">
+        <div class="milestone-icon">🏅</div>
+        <span class="milestone-num" data-count="9">0</span>
+        <span class="milestone-label">Tahun Melayani</span>
+      </div>
+    </div>
+
+    <!-- Sejarah -->
+    <div class="tentang-block fade-in">
+      <div class="block-header">
+        <div class="block-icon">📜</div>
+        <h3>Sejarah Koperasi</h3>
+      </div>
+      <div class="block-body">
+        <div class="sejarah-timeline">
+          <div class="timeline-item">
+            <div class="timeline-year">2017</div>
+            <div class="timeline-content">
+              <h4>Pendirian Koperasi</h4>
+              <p><strong>Koperasi Mandara Sedana Kuta didirikan pada Mei 2017.</strong> Berawal dari gagasan memberikan solusi kepada anggota Keluarga Besar Bendesa yang mengalami kesulitan mendapatkan pinjaman modal usaha di daerah Kuta.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2017</div>
+            <div class="timeline-content">
+              <h4>Pertemuan Pertama</h4>
+              <p>Lima pemrakarsa bertemu di <em>Restaurant Baruna, Jalan Sunset Road Kuta</em>: <strong>I Wayan Ratna Wijaya, I Wayan Sudita, I Wayan Durna Arsana, I Nyoman Wirya</strong>, dan <strong>I Ketut Mulyana</strong>. Disepakati mendirikan lembaga berbentuk Koperasi.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2017</div>
+            <div class="timeline-content">
+              <h4>Rapat Pendirian Resmi</h4>
+              <p>Diselenggarakan Rapat Pendirian Koperasi yang dihadiri perwakilan dari <strong>Dinas Koperasi Kabupaten Badung</strong>. Koperasi resmi berdiri dengan anggota, pengurus, dan pengawas lengkap.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">Kini</div>
+            <div class="timeline-content">
+              <h4>Berkembang & Terpercaya</h4>
+              <p>Dengan lebih dari <strong>9 tahun pelayanan</strong> dan total aset mencapai <strong>Rp 90M+</strong>, Koperasi Mandara Sedana Kuta terus bertumbuh melayani ratusan anggota di wilayah Kuta dan sekitarnya.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nilai-nilai -->
+    <div class="tentang-block fade-in">
+      <div class="block-header">
+        <div class="block-icon">💎</div>
+        <h3>VALUE MADATA KEREN</h3>
+        <p class="block-subtitle">Lima pilar yang menjadi fondasi dalam setiap langkah pelayanan kami</p>
+      </div>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <h4>Kolaborasi</h4>
+          <p>Bersinergi dengan stakeholder, mitra, dan lintas unit dengan semangat gotong royong untuk membangun ekosistem koperasi yang terintegrasi.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">⚖️</div>
+          <h4>Etika</h4>
+          <p>Menjaga integritas, kejujuran, transparansi, komitmen, dan tanggung jawab dalam setiap tindakan dan keputusan.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">⚡</div>
+          <h4>Responsif</h4>
+          <p>Tanggap terhadap kebutuhan anggota serta cepat beradaptasi dengan perubahan lingkungan usaha.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">❤️</div>
+          <h4>Empati</h4>
+          <p>Memahami dan peduli terhadap kesejahteraan anggota, rekan kerja, serta menjaga keharmonisan dengan lingkungan sekitar.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🌱</div>
+          <h4>Niat Bertumbuh</h4>
+          <p>Selalu belajar, tumbuh, dan berinovasi dengan semangat memperbaiki diri, organisasi, serta bersyukur atas setiap proses.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visi Misi -->
+    <div class="tentang-block fade-in">
+      <div class="block-header">
+        <div class="block-icon">🎯</div>
+        <h3>Visi & Misi</h3>
+      </div>
+      <div class="visimisi-row">
+        <div class="visi-box">
+          <div class="vm-label">VISI</div>
+          <h4>Koperasi Modern yang Berkelanjutan</h4>
+          <p>Menjadi koperasi modern dengan jaringan yang luas dan aktif mendukung pengembangan usaha anggota melalui ekosistem koperasi yang terintegrasi untuk meningkatkan pertumbuhan ekonomi anggota yang berkelanjutan.</p>
+        </div>
+        <div class="misi-box">
+          <div class="vm-label">MISI</div>
+          <h4>Langkah-langkah Kami</h4>
+          <ul>
+            <li>Meningkatkan kualitas layanan melalui digitalisasi dan inovasi berkelanjutan.</li>
+            <li>Memperluas jaringan kemitraan, pengembangan unit usaha dan pembukaan cabang.</li>
+            <li>Mendukung pertumbuhan usaha anggota melalui pembinaan, pembiayaan, dan promosi bersama.</li>
+            <li>Membangun ekosistem koperasi yang terintegrasi dan memberdayakan potensi ekonomi anggota.</li>
+            <li>Menerapkan tata kelola koperasi yang profesional, transparan, dan berorientasi pada keberlanjutan.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pengurus -->
+    <div class="tentang-block fade-in">
+      <div class="block-header">
+        <div class="block-icon">👤</div>
+        <h3>Struktur Pengurus</h3>
+        <p class="block-subtitle">Tim profesional yang berdedikasi untuk melayani anggota</p>
+      </div>
+      <div class="pengurus-grid">
+        <div class="pengurus-card ketua">
+          <div class="pengurus-avatar">IW</div>
+          <div class="pengurus-badge">Ketua</div>
+          <h4>I Wayan Durna Arsana</h4>
+          <p>Ketua Koperasi</p>
+        </div>
+        <div class="pengurus-card">
+          <div class="pengurus-avatar">IWS</div>
+          <div class="pengurus-badge">Pengurus</div>
+          <h4>I Wayan Sudita</h4>
+          <p>Wakil Ketua</p>
+        </div>
+        <div class="pengurus-card">
+          <div class="pengurus-avatar">IWD</div>
+          <div class="pengurus-badge">Pengurus</div>
+          <h4>I Ketut Patra</h4>
+          <p>Sekretaris</p>
+        </div>
+        <div class="pengurus-card">
+          <div class="pengurus-avatar">IN</div>
+          <div class="pengurus-badge">Pengurus</div>
+          <h4>I Ketut Mulyana</h4>
+          <p>Bendahara</p>
+        </div>
+        <div class="pengurus-card">
+          <div class="pengurus-avatar">IK</div>
+          <div class="pengurus-badge">Pengawas</div>
+          <h4>I Nyoman Wirya</h4>
+          <p>Ketua Pengawas</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ LAYANAN ════════════════════ -->
+<section id="layanan" class="section">
+  <div class="page-header">
+    <span class="page-tag">Apa yang Kami Tawarkan</span>
+    <h2>Layanan Kami</h2>
+    <div class="header-line"></div>
+    <p class="page-subtitle">Solusi keuangan lengkap untuk mendukung kesejahteraan dan pertumbuhan ekonomi anggota.</p>
+  </div>
+
+  <div class="layanan-wrapper">
+
+    <!-- Layanan Cards -->
+    <div class="layanan-grid fade-in">
+      <div class="layanan-card featured">
+        <div class="layanan-card-top">
+          <div class="layanan-icon">💳</div>
+          <h3>Simpanan</h3>
+          <p>Kelola tabungan Anda dengan aman dan dapatkan bagi hasil yang kompetitif setiap bulannya.</p>
+        </div>
+        <ul class="layanan-list">
+          <li><span class="check">✓</span> Simpanan Pokok – Rp 500.000</li>
+          <li><span class="check">✓</span> Simpanan Wajib – Rp 50.000/bulan</li>
+          <li><span class="check">✓</span> Simpanan Sukarela – Bebas</li>
+          <li><span class="check">✓</span> Bagi Hasil Kompetitif</li>
+          <li><span class="check">✓</span> Dapat dicairkan sesuai kebutuhan</li>
+        </ul>
+        <a href="#" onclick="showSection('daftar')" class="layanan-btn">Buka Rekening →</a>
+      </div>
+
+      <div class="layanan-card featured">
+        <div class="layanan-card-top">
+          <div class="layanan-icon">🏦</div>
+          <h3>Pinjaman</h3>
+          <p>Dapatkan modal usaha atau dana tunai dengan bunga rendah dan proses pengajuan yang mudah.</p>
+        </div>
+        <ul class="layanan-list">
+          <li><span class="check">✓</span> Bunga kompetitif & transparan</li>
+          <li><span class="check">✓</span> Tenor fleksibel s/d 36 bulan</li>
+          <li><span class="check">✓</span> Proses cepat 1×24 jam kerja</li>
+          <li><span class="check">✓</span> Tanpa biaya administrasi tersembunyi</li>
+          <li><span class="check">✓</span> Khusus anggota aktif</li>
+        </ul>
+        <a href="#" onclick="showSection('daftar')" class="layanan-btn">Ajukan Pinjaman →</a>
+      </div>
+
+      <div class="layanan-card">
+        <div class="layanan-card-top">
+          <div class="layanan-icon">📊</div>
+          <h3>Investasi</h3>
+          <p>Investasikan dana Anda dalam koperasi dan nikmati keuntungan jangka panjang yang menggiurkan.</p>
+        </div>
+        <ul class="layanan-list">
+          <li><span class="check">✓</span> Imbal hasil menarik</li>
+          <li><span class="check">✓</span> Dana dikelola secara profesional</li>
+          <li><span class="check">✓</span> Laporan rutin transparan</li>
+          <li><span class="check">✓</span> Aman & terpercaya</li>
+        </ul>
+        <a href="https://wa.me/6281394306999" target="_blank" class="layanan-btn">Konsultasi →</a>
+      </div>
+
+      <div class="layanan-card">
+        <div class="layanan-card-top">
+          <div class="layanan-icon">🤝</div>
+          <h3>Konsultasi Usaha</h3>
+          <p>Tim kami siap membantu Anda merencanakan dan mengembangkan usaha secara berkelanjutan.</p>
+        </div>
+        <ul class="layanan-list">
+          <li><span class="check">✓</span> Konsultasi gratis untuk anggota</li>
+          <li><span class="check">✓</span> Pembinaan usaha berkala</li>
+          <li><span class="check">✓</span> Jaringan mitra bisnis</li>
+          <li><span class="check">✓</span> Pelatihan kewirausahaan</li>
+        </ul>
+        <a href="https://wa.me/6281394306999" target="_blank" class="layanan-btn">Hubungi Kami →</a>
+      </div>
+    </div>
+
+    <!-- Simulasi Pinjaman -->
+    <div class="simulasi-wrap fade-in">
+      <div class="simulasi-header">
+        <div class="block-icon">🧮</div>
+        <h3>Simulasi Angsuran Pinjaman</h3>
+        <p>Hitung estimasi angsuran pinjaman Anda sebelum mengajukan</p>
+      </div>
+      <div class="simulasi-body">
+        <div class="simulasi-form">
+          <div class="sim-group">
+            <label>Jumlah Pinjaman</label>
+            <div class="input-prefix-wrap">
+              <span class="input-prefix">Rp</span>
+              <input type="number" id="simJumlah" placeholder="5.000.000" min="1000000" max="500000000" value="10000000" oninput="hitungSimulasi()" />
+            </div>
+            <div class="sim-slider-wrap">
+              <input type="range" id="simSlider" min="1000000" max="100000000" step="500000" value="10000000" oninput="syncSimulasi(this.value)" />
+              <div class="sim-slider-labels">
+                <span>Rp 1 Jt</span>
+                <span>Rp 100 Jt</span>
+              </div>
+            </div>
+          </div>
+          <div class="sim-group">
+            <label>Tenor Pinjaman</label>
+            <div class="tenor-options">
+              <button class="tenor-btn active" onclick="selectTenor(6, this)">6 Bln</button>
+              <button class="tenor-btn" onclick="selectTenor(12, this)">12 Bln</button>
+              <button class="tenor-btn" onclick="selectTenor(18, this)">18 Bln</button>
+              <button class="tenor-btn" onclick="selectTenor(24, this)">24 Bln</button>
+              <button class="tenor-btn" onclick="selectTenor(36, this)">36 Bln</button>
+            </div>
+          </div>
+          <div class="sim-group">
+            <label>Suku Bunga per Bulan</label>
+            <div class="bunga-display">
+              <span id="bungaDisplay">1.5%</span>
+              <span class="bunga-note">Flat per bulan</span>
+            </div>
+          </div>
+        </div>
+        <div class="simulasi-result" id="simulasiResult">
+          <div class="result-item primary">
+            <span class="result-label">Angsuran per Bulan</span>
+            <span class="result-val" id="resAngsuran">Rp 0</span>
+          </div>
+          <div class="result-divider"></div>
+          <div class="result-item">
+            <span class="result-label">Total Pembayaran</span>
+            <span class="result-val small" id="resTotal">Rp 0</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">Total Bunga</span>
+            <span class="result-val small" id="resBunga">Rp 0</span>
+          </div>
+          <div class="result-note">* Simulasi ini hanya perkiraan. Hubungi kami untuk perhitungan resmi.</div>
+          <a href="#" onclick="showSection('daftar')" class="layanan-btn full-btn">Ajukan Sekarang →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════ DAFTAR ANGGOTA ════════════════════ -->
+<section id="daftar" class="section">
+  <div class="page-header">
+    <span class="page-tag">Bergabung Bersama Kami</span>
+    <h2>Daftar Anggota</h2>
+    <div class="header-line"></div>
+    <p class="page-subtitle">Isi formulir di bawah ini untuk bergabung menjadi anggota Koperasi Mandara Sedana Kuta.</p>
+  </div>
+
+  <div class="daftar-wrapper">
+    <!-- Benefit Strip -->
+    <div class="benefit-strip fade-in">
+      <div class="benefit-item">
+        <div class="benefit-icon">💰</div>
+        <h4>Bunga Rendah</h4>
+        <p>Pinjaman dengan bunga yang kompetitif dan transparan</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">📈</div>
+        <h4>Bagi Hasil</h4>
+        <p>Simpanan Anda berkembang dengan bagi hasil menarik</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">⚡</div>
+        <h4>Proses Cepat</h4>
+        <p>Pengajuan mudah, diproses dalam 1×24 jam kerja</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🔒</div>
+        <h4>Aman & Terpercaya</h4>
+        <p>Terdaftar resmi di Dinas Koperasi Kabupaten Badung</p>
+      </div>
+    </div>
+
+    <!-- Multi-step Form -->
+    <div class="form-card fade-in">
+      <div class="form-header">
+        <h3>Formulir Pendaftaran Anggota</h3>
+        <p>Isi data Anda dengan lengkap dan benar. Tim kami akan menghubungi dalam <strong>1×24 jam kerja</strong>.</p>
+      </div>
+
+      <!-- Progress Steps -->
+      <div class="form-progress">
+        <div class="progress-step active" id="ps1" data-step="1">
+          <span class="step-num">1</span>
+          <span class="step-label">Data Pribadi</span>
+        </div>
+        <div class="progress-line" id="pl1"></div>
+        <div class="progress-step" id="ps2" data-step="2">
+          <span class="step-num">2</span>
+          <span class="step-label">Kontak & Pekerjaan</span>
+        </div>
+        <div class="progress-line" id="pl2"></div>
+        <div class="progress-step" id="ps3" data-step="3">
+          <span class="step-num">3</span>
+          <span class="step-label">Persetujuan</span>
+        </div>
+      </div>
+
+      <!-- Step 1 -->
+      <div id="formStep1" class="form-step active-step">
+        <div class="form-section-label">📋 Langkah 1 dari 3 – Data Pribadi</div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Nama Lengkap <span class="req">*</span></label>
+            <input type="text" id="namaLengkap" placeholder="Sesuai KTP" autocomplete="name" />
+            <span class="field-hint">Gunakan nama sesuai KTP/identitas resmi</span>
+          </div>
+          <div class="form-group">
+            <label>Tempat Lahir <span class="req">*</span></label>
+            <input type="text" id="tempatLahir" placeholder="Kota kelahiran" />
+          </div>
+          <div class="form-group">
+            <label>Tanggal Lahir <span class="req">*</span></label>
+            <input type="date" id="tglLahir" />
+          </div>
+          <div class="form-group">
+            <label>Jenis Kelamin <span class="req">*</span></label>
+            <select id="jenisKelamin">
+              <option value="">Pilih...</option>
+              <option>Laki-laki</option>
+              <option>Perempuan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Agama</label>
+            <select id="agama">
+              <option value="">Pilih...</option>
+              <option>Hindu</option>
+              <option>Islam</option>
+              <option>Kristen</option>
+              <option>Katolik</option>
+              <option>Buddha</option>
+              <option>Kong Hu Cu</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Status Pernikahan</label>
+            <select id="statusNikah">
+              <option value="">Pilih...</option>
+              <option>Belum Menikah</option>
+              <option>Menikah</option>
+              <option>Cerai Hidup</option>
+              <option>Cerai Mati</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>NIK (No. KTP) <span class="req">*</span></label>
+            <input type="text" id="nik" placeholder="16 digit NIK" maxlength="16" inputmode="numeric" pattern="[0-9]{16}" />
+            <span class="field-hint">16 digit angka sesuai KTP</span>
+          </div>
+          <div class="form-group full">
+            <label>Alamat KTP <span class="req">*</span></label>
+            <textarea id="alamatKtp" rows="2" placeholder="Alamat lengkap sesuai KTP"></textarea>
+          </div>
+          <div class="form-group full">
+            <label>Alamat Domisili</label>
+            <div class="same-as-check">
+              <label class="checkbox-item mini">
+                <input type="checkbox" id="sameDomisili" onchange="toggleDomisili(this)" />
+                Sama dengan alamat KTP
+              </label>
+            </div>
+            <textarea id="alamatDom" rows="2" placeholder="Kosongkan jika sama dengan KTP"></textarea>
+          </div>
+        </div>
+        <div class="form-nav">
+          <div></div>
+          <button class="btn-next" onclick="nextStep(1)">Lanjut ke Data Kontak →</button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="formStep2" class="form-step">
+        <div class="form-section-label">📞 Langkah 2 dari 3 – Data Kontak & Pekerjaan</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>No. HP / WhatsApp <span class="req">*</span></label>
+            <input type="tel" id="noHp" placeholder="08xx-xxxx-xxxx" inputmode="tel" autocomplete="tel" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="contoh@email.com" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label>Pekerjaan <span class="req">*</span></label>
+            <select id="pekerjaan">
+              <option value="">Pilih...</option>
+              <option>Pegawai Negeri / ASN</option>
+              <option>Pegawai Swasta</option>
+              <option>Wiraswasta / Pengusaha</option>
+              <option>Petani / Nelayan</option>
+              <option>Ibu Rumah Tangga</option>
+              <option>Pelajar / Mahasiswa</option>
+              <option>Pensiunan</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Penghasilan Per Bulan</label>
+            <select id="penghasilan">
+              <option value="">Pilih...</option>
+              <option>Di bawah Rp 2 Juta</option>
+              <option>Rp 2 – 5 Juta</option>
+              <option>Rp 5 – 10 Juta</option>
+              <option>Rp 10 – 20 Juta</option>
+              <option>Di atas Rp 20 Juta</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Nama Perusahaan / Instansi</label>
+            <input type="text" id="namaPerusahaan" placeholder="Nama tempat bekerja (jika ada)" />
+          </div>
+          <div class="form-group full">
+            <label>Tujuan Bergabung <span class="req">*</span></label>
+            <div class="checkbox-group">
+              <label class="checkbox-item"><input type="checkbox" name="tujuan" value="simpan" /> Simpanan / Tabungan</label>
+              <label class="checkbox-item"><input type="checkbox" name="tujuan" value="pinjam" /> Pinjaman / Kredit</label>
+              <label class="checkbox-item"><input type="checkbox" name="tujuan" value="usaha" /> Modal Usaha</label>
+              <label class="checkbox-item"><input type="checkbox" name="tujuan" value="investasi" /> Investasi Jangka Panjang</label>
+            </div>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back" onclick="prevStep(2)">← Kembali</button>
+          <button class="btn-next" onclick="nextStep(2)">Lanjut ke Persetujuan →</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div id="formStep3" class="form-step">
+        <div class="form-section-label">✅ Langkah 3 dari 3 – Persetujuan & Kirim</div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Referensi <span class="optional-tag">(Opsional)</span></label>
+            <input type="text" id="referensi" placeholder="Nama anggota yang mereferensikan Anda" />
+          </div>
+          <div class="form-group full">
+            <label>Pesan / Pertanyaan Tambahan <span class="optional-tag">(Opsional)</span></label>
+            <textarea id="pesan" rows="3" placeholder="Tuliskan jika ada pertanyaan atau informasi tambahan..."></textarea>
+          </div>
+        </div>
+
+        <!-- Ringkasan -->
+        <div class="ringkasan-box" id="ringkasanBox">
+          <h5>📋 Ringkasan Pendaftaran Anda</h5>
+          <div id="ringkasanContent"></div>
+        </div>
+
+        <div class="syarat-box">
+          <h5>📄 Syarat & Ketentuan Keanggotaan</h5>
+          <ul>
+            <li>Warga Negara Indonesia berusia minimal <strong>17 tahun</strong></li>
+            <li>Memiliki KTP yang masih berlaku</li>
+            <li>Membayar simpanan pokok sebesar <strong>Rp 500.000</strong></li>
+            <li>Membayar simpanan wajib sebesar <strong>Rp 50.000/bulan</strong></li>
+            <li>Mematuhi Anggaran Dasar & Anggaran Rumah Tangga koperasi</li>
+            <li>Data yang diberikan adalah data yang benar dan valid</li>
+          </ul>
+        </div>
+
+        <label class="checkbox-item agree-check">
+          <input type="checkbox" id="setuju" />
+          <span>Saya menyetujui seluruh <strong>syarat & ketentuan keanggotaan</strong> Koperasi Mandara Sedana Kuta dan menyatakan bahwa data yang saya isi adalah benar.</span>
+        </label>
+
+        <div class="form-nav">
+          <button class="btn-back" onclick="prevStep(3)">← Kembali</button>
+          <button class="btn-submit" onclick="submitForm()">
+            <span class="submit-icon">✉</span> Kirim Pendaftaran
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ KONTAK ════════════════════ -->
+<section id="kontak" class="section">
+  <div class="page-header">
+    <span class="page-tag">Hubungi Kami</span>
+    <h2>Kontak</h2>
+    <div class="header-line"></div>
+    <p class="page-subtitle">Kami siap melayani Anda dengan sepenuh hati setiap hari kerja.</p>
+  </div>
+
+  <div class="kontak-wrapper fade-in">
+    <div class="kontak-info">
+      <h3>Koperasi Mandara Sedana Kuta</h3>
+      <p class="kontak-tagline">Kantor kami terbuka untuk Anda, datang atau hubungi kapan saja.</p>
+
+      <div class="kontak-items">
+        <div class="kontak-item">
+          <div class="k-icon">📍</div>
+          <div>
+            <strong>Alamat Kantor</strong>
+            <p>Jl. Legian Kuta Gang Bendesa No.5, Kuta – Badung</p>
+          </div>
+        </div>
+        <div class="kontak-item">
+          <div class="k-icon">📞</div>
+          <div>
+            <strong>Telepon</strong>
+            <p><a href="tel:0361766007">(0361) 766 007</a></p>
+          </div>
+        </div>
+        <div class="kontak-item">
+          <div class="k-icon">💬</div>
+          <div>
+            <strong>WhatsApp</strong>
+            <p><a href="https://wa.me/6281394306999" target="_blank">+62 813-9430-6999</a></p>
+          </div>
+        </div>
+        <div class="kontak-item">
+          <div class="k-icon">📧</div>
+          <div>
+            <strong>Email</strong>
+            <p><a href="mailto:info@mandarasedanakuta.co.id">info@mandarasedanakuta.co.id</a></p>
+          </div>
+        </div>
+        <div class="kontak-item">
+          <div class="k-icon">🕐</div>
+          <div>
+            <strong>Jam Operasional</strong>
+            <p>Senin – Jumat: 08.00 – 16.00 WITA<br/>Sabtu: 08.00 – 13.00 WITA<br/><em>Minggu & Hari Libur Nasional: Tutup</em></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="social-row">
+        <a href="https://www.facebook.com/mandarasedanakuta/?locale=id_ID" class="social-btn facebook" aria-label="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </a>
+        <a href="https://www.instagram.com/koperasimandarasedanakuta/" class="social-btn instagram" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Instagram
+        </a>
+        <a href="https://wa.me/6281394306999" target="_blank" class="social-btn whatsapp" aria-label="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+
+      <!-- Google Maps -->
+      <div class="maps-container">
+        <div class="maps-label">
+          📍 Jl. Legian Kuta Gang Bendesa No.5, Kuta – Badung
+          <a href="https://maps.app.goo.gl/sc9p8VqUfTW1HoKK9" target="_blank" class="maps-open-btn" rel="noopener noreferrer">Buka di Maps ↗</a>
+        </div>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3944.0!2d115.167!3d-8.720!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd247e07ea6d22b%3A0x4b4c56c8a7a7d30b!2sJalan%20Legian%2C%20Kuta%2C%20Badung%20Regency%2C%20Bali!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Lokasi Koperasi Mandara Sedana Kuta">
+        </iframe>
+      </div>
+    </div>
+
+    <div class="kontak-form-wrap">
+      <h3>Kirim Pesan</h3>
+      <p class="kontak-form-sub">Punya pertanyaan? Kami akan merespons dalam waktu kerja.</p>
+      <div class="kontak-form">
+        <div class="form-group">
+          <label>Nama Anda <span class="req">*</span></label>
+          <input type="text" id="kNama" placeholder="Nama lengkap" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label>No. HP / Email <span class="req">*</span></label>
+          <input type="text" id="kKontak" placeholder="Nomor HP atau email" />
+        </div>
+        <div class="form-group">
+          <label>Subjek</label>
+          <select id="kSubjek">
+            <option>Pertanyaan Umum</option>
+            <option>Informasi Pinjaman</option>
+            <option>Informasi Simpanan</option>
+            <option>Daftar Keanggotaan</option>
+            <option>Keluhan / Saran</option>
+            <option>Kerjasama</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Pesan <span class="req">*</span></label>
+          <textarea id="kPesan" rows="5" placeholder="Tuliskan pesan Anda di sini..."></textarea>
+        </div>
+        <button class="btn-kirim" onclick="kirimPesan()">
+          <span>Kirim Pesan</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+
+      <!-- FAQ Mini -->
+      <div class="faq-mini">
+        <h4>Pertanyaan Umum</h4>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Berapa simpanan awal untuk menjadi anggota? <span>+</span></button>
+          <div class="faq-a">Simpanan pokok sebesar <strong>Rp 500.000</strong> (sekali bayar saat mendaftar) dan simpanan wajib <strong>Rp 50.000/bulan</strong>.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Siapa yang bisa menjadi anggota? <span>+</span></button>
+          <div class="faq-a">WNI berusia minimal 17 tahun, memiliki KTP yang masih berlaku, dan bersedia mematuhi AD/ART koperasi.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Berapa lama proses pengajuan pinjaman? <span>+</span></button>
+          <div class="faq-a">Proses pengajuan pinjaman selesai dalam <strong>1×24 jam kerja</strong> setelah dokumen lengkap diterima.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Apakah koperasi ini terdaftar resmi? <span>+</span></button>
+          <div class="faq-a">Ya, Koperasi Mandara Sedana Kuta terdaftar resmi di <strong>Dinas Koperasi Kabupaten Badung</strong> sejak 2017.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer style="all:unset;display:block;">
+  <div style="
+    background: #070f1f;
+    padding: 64px 40px 0;
+    font-family: 'DM Sans', sans-serif;
+  ">
+
+    <!-- Top divider accent -->
+    <div style="
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245,200,66,0.4), transparent);
+      margin-bottom: 56px;
+    "></div>
+
+    <!-- Main grid -->
+    <div style="
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.4fr;
+      gap: 48px;
+      padding-bottom: 56px;
+    ">
+
+      <!-- Brand col -->
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+          <img src="assets/LOGO WEB.png" alt="Logo MADATA" style="width:42px;height:42px;object-fit:contain;" onerror="this.style.display='none'" />
+          <div>
+            <div style="font-size:18px;font-weight:700;color:#f5c842;letter-spacing:0.06em;line-height:1;">MADATA</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.35);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px;">Mandara Sedana Kuta</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:rgba(255,255,255,0.4);line-height:1.8;margin:0 0 20px;max-width:240px;">
+          Koperasi simpan pinjam terpercaya di Kuta, Bali. Berdiri sejak 2017, melayani lebih dari 2000 anggota aktif.
+        </p>
+        <p style="
+          font-family:'Cormorant Garamond',serif;
+          font-style:italic;
+          font-size:14px;
+          color:rgba(245,200,66,0.6);
+          margin:0;
+        ">"Bersama Wujudkan Impian"</p>
+
+        <!-- Sosial media -->
+        <div style="display:flex;gap:10px;margin-top:24px;">
+          <a href="https://www.facebook.com/mandarasedanakuta/?locale=id_ID" target="_blank" aria-label="Facebook" style="
+            width:34px;height:34px;border-radius:50%;
+            border:1px solid rgba(255,255,255,0.12);
+            display:flex;align-items:center;justify-content:center;
+            color:rgba(255,255,255,0.45);
+            text-decoration:none;font-size:13px;
+            transition:all 0.2s;
+          " onmouseover="this.style.borderColor='#f5c842';this.style.color='#f5c842';"
+             onmouseout="this.style.borderColor='rgba(255,255,255,0.12)';this.style.color='rgba(255,255,255,0.45)';">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/koperasimandarasedanakuta/" target="_blank" aria-label="Instagram" style="
+            width:34px;height:34px;border-radius:50%;
+            border:1px solid rgba(255,255,255,0.12);
+            display:flex;align-items:center;justify-content:center;
+            color:rgba(255,255,255,0.45);
+            text-decoration:none;font-size:13px;
+            transition:all 0.2s;
+          " onmouseover="this.style.borderColor='#f5c842';this.style.color='#f5c842';"
+             onmouseout="this.style.borderColor='rgba(255,255,255,0.12)';this.style.color='rgba(255,255,255,0.45)';">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://wa.me/6281394306999" target="_blank" aria-label="WhatsApp" style="
+            width:34px;height:34px;border-radius:50%;
+            border:1px solid rgba(255,255,255,0.12);
+            display:flex;align-items:center;justify-content:center;
+            color:rgba(255,255,255,0.45);
+            text-decoration:none;font-size:13px;
+            transition:all 0.2s;
+          " onmouseover="this.style.borderColor='#f5c842';this.style.color='#f5c842';"
+             onmouseout="this.style.borderColor='rgba(255,255,255,0.12)';this.style.color='rgba(255,255,255,0.45)';">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Navigasi col -->
+      <div>
+        <h5 style="font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.9);margin:0 0 20px;">Navigasi</h5>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <a href="#" onclick="showSection('hero')" style="font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#f5c842'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Beranda</a>
+          <a href="#" onclick="showSection('tentang')" style="font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#f5c842'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Tentang Kami</a>
+          <a href="#" onclick="showSection('layanan')" style="font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#f5c842'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Layanan</a>
+          <a href="#" onclick="showSection('daftar')" style="font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#f5c842'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Daftar Anggota</a>
+          <a href="#" onclick="showSection('kontak')" style="font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#f5c842'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Kontak</a>
+        </div>
+      </div>
+
+      <!-- Layanan col -->
+      <div>
+        <h5 style="font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.9);margin:0 0 20px;">Layanan</h5>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <a href="#" onclick="showSection('layanan')" style="font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#f5c842'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Simpanan</a>
+          <a href="#" onclick="showSection('layanan')" style="font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#f5c842'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Pinjaman</a>
+          <a href="#" onclick="showSection('layanan')" style="font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#f5c842'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Investasi</a>
+          <a href="#" onclick="showSection('layanan')" style="font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#f5c842'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Konsultasi Usaha</a>
+        </div>
+      </div>
+
+      <!-- Kontak col -->
+      <div>
+        <h5 style="font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.9);margin:0 0 20px;">Hubungi Kami</h5>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <a href="tel:0361766007" style="display:flex;align-items:flex-start;gap:10px;text-decoration:none;">
+            <span style="color:#f5c842;font-size:13px;margin-top:1px;flex-shrink:0;">📞</span>
+            <span style="font-size:13px;color:rgba(255,255,255,0.4);line-height:1.5;">(0361) 766 007</span>
+          </a>
+          <a href="https://wa.me/6281394306999" target="_blank" style="display:flex;align-items:flex-start;gap:10px;text-decoration:none;">
+            <span style="color:#f5c842;font-size:13px;margin-top:1px;flex-shrink:0;">💬</span>
+            <span style="font-size:13px;color:rgba(255,255,255,0.4);line-height:1.5;">+62 813-9430-6999</span>
+          </a>
+          <a href="mailto:info@mandarasedanakuta.co.id" style="display:flex;align-items:flex-start;gap:10px;text-decoration:none;">
+            <span style="color:#f5c842;font-size:13px;margin-top:1px;flex-shrink:0;">📧</span>
+            <span style="font-size:13px;color:rgba(255,255,255,0.4);line-height:1.5;">info@mandarasedanakuta.co.id</span>
+          </a>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <span style="color:#f5c842;font-size:13px;margin-top:1px;flex-shrink:0;">📍</span>
+            <span style="font-size:13px;color:rgba(255,255,255,0.4);line-height:1.6;">Jl. Legian Kuta Gang Bendesa No.5,<br/>Kuta – Badung</span>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <span style="color:#f5c842;font-size:13px;margin-top:1px;flex-shrink:0;">🕐</span>
+            <span style="font-size:13px;color:rgba(255,255,255,0.4);line-height:1.6;">Sen–Jum: 08.00–16.00 WITA<br/>Sabtu: 08.00–13.00 WITA</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div style="
+      max-width:1200px;
+      margin:0 auto;
+      border-top:1px solid rgba(255,255,255,0.06);
+      padding:20px 0 24px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:8px;
+    ">
+      <p style="font-size:12px;color:rgba(255,255,255,0.22);margin:0;">
+        © 2025 - 2026 Koperasi Mandara Sedana Kuta. Hak cipta dilindungi.
+      </p>
+      <p style="font-size:12px;color:rgba(255,255,255,0.22);margin:0;">
+        Terdaftar di Dinas Koperasi Kabupaten Badung · Bali, Indonesia
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ════════════════════ VIDEO MODAL ════════════════════ -->
+<div id="videoModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Company Profile Video">
+  <div class="modal-box video-modal">
+    <button class="modal-close" onclick="closeVideoModal()" aria-label="Tutup">✕</button>
+    <h3 class="modal-title" style="text-align: center; font-weight: bold; font-size: 22px;">
+      Selamat Datang di Koperasi Mandara Sedana Kuta
+    </h3>
+    <div class="video-container">
+      <div id="ytPlayerWrap" style="position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:8px;overflow:hidden;">
+        <iframe
+          id="ytPlayer"
+          src="https://drive.google.com/file/d/1Hwjz76XQeb6XlLXnSz9iL7iFYLjB4ex_/preview"
+          title="Company Profile Koperasi Mandara Sedana Kuta"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"
+        ></iframe>
+      </div>
+    </div>
+    <div id="videoActions" class="video-actions">
+      <p>Tertarik bergabung menjadi anggota kami?</p>
+      <div class="video-btn-row">
+        <button class="btn-yes" onclick="goToDaftar()">🎉 Ya, Daftar Sekarang!</button>
+        <button class="btn-no" onclick="closeAndExplore()">Belum, Lihat Website Dulu</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ SUCCESS MODAL ════════════════════ -->
+<div id="successModal" class="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal-box success-modal">
+    <div class="success-icon">🎉</div>
+    <div class="success-confetti" id="successConfetti"></div>
+    <h3 id="successTitle">Terima Kasih!</h3>
+    <p id="successMsg">Pendaftaran Anda telah kami terima. Tim kami akan menghubungi Anda dalam 1×24 jam kerja.</p>
+    <div class="success-next">
+      <p>Sambil menunggu, Anda bisa:</p>
+      <div class="success-actions">
+        <a href="https://wa.me/6281394306999" target="_blank" class="btn-wa">💬 Hubungi via WhatsApp</a>
+      </div>
+    </div>
+    <button class="btn-ok" onclick="closeSuccess()">Oke, Mengerti</button>
+  </div>
+</div>
+
+<!-- ════════════════════ FLOATING WhatsApp CTA ════════════════════ -->
+<a href="https://wa.me/6281394306999" target="_blank" class="float-wa" id="floatWa" aria-label="Hubungi via WhatsApp" rel="noopener noreferrer">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="float-wa-label">Chat Kami</span>
+</a>
+
+<!-- ════════════════════ SCROLL TO TOP ════════════════════ -->
+<button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()" aria-label="Kembali ke atas">↑</button>
+
+<!-- ════════════════════ FLOATING DAFTAR CTA ════════════════════ -->
+<div class="float-cta" id="floatCta">
+  <div class="float-cta-inner">
+    <p>👋 Tertarik bergabung?</p>
+    <button onclick="showSection('daftar')">Daftar Anggota</button>
+    <button class="close-float" onclick="document.getElementById('floatCta').style.display='none'" aria-label="Tutup">✕</button>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="js/main.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/simulasi.js"></script>
+<script src="js/animations.js"></script>
+
+<!-- ══ NAVBAR OVERRIDE: paksa selalu dark, tidak pernah putih ══ -->
+<script>
+(function() {
+  var navbar = document.getElementById('navbar');
+  if (!navbar) return;
+
+  function forceNavDark() {
+    navbar.style.setProperty('background', 'rgba(10,25,60,0.92)', 'important');
+    navbar.style.setProperty('background-color', 'rgba(10,25,60,0.92)', 'important');
+    navbar.style.setProperty('backdrop-filter', 'blur(12px)', 'important');
+    navbar.style.setProperty('-webkit-backdrop-filter', 'blur(12px)', 'important');
+    navbar.style.setProperty('border-bottom', '1px solid rgba(255,255,255,0.07)', 'important');
+    navbar.style.setProperty('box-shadow', '0 2px 24px rgba(0,0,0,0.18)', 'important');
+
+    var links = navbar.querySelectorAll('.nav-link');
+    links.forEach(function(l) {
+      l.style.setProperty('color', 'rgba(255,255,255,0.75)', 'important');
+    });
+
+    var logoText = navbar.querySelector('.logo-text');
+    if (logoText) logoText.style.setProperty('color', '#f5c842', 'important');
+
+    var logoSub = navbar.querySelector('.logo-subtext');
+    if (logoSub) logoSub.style.setProperty('color', 'rgba(255,255,255,0.5)', 'important');
+  }
+
+  forceNavDark();
+
+  var observer = new MutationObserver(forceNavDark);
+  observer.observe(navbar, { attributes: true, attributeFilter: ['style', 'class'] });
+
+  window.addEventListener('scroll', forceNavDark, { passive: true });
+})();
+</script>
+</body>
+</html>
